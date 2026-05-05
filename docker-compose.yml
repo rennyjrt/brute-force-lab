@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+
+  splunk:
+    image: splunk/splunk:9.1.2
+    container_name: splunk_siem
+    environment:
+      - SPLUNK_START_ARGS=--accept-license
+      - SPLUNK_PASSWORD=CiberDefensa2026!
+      - SPLUNK_GENERAL_TERMS=--accept-sgt-current-at-splunk-com
+      - SPLUNK_ENABLE_LISTEN=9997
+    ports:
+      - "8000:8000"   # Web UI
+      - "9997:9997"   # Recepción Universal Forwarder
+      - "8088:8088"   # HTTP Event Collector (HEC)
+    networks:
+      - soc_net
+    mem_limit: 4g
+    mem_reservation: 2g
+    volumes:
+      - splunk_data:/opt/splunk/var
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/en-US/account/login"]
+      interval: 30s
+      timeout: 10s
+      retries: 6
+      start_period: 90s
+
+  victima:
+    build: ./victima
+    container_name: servidor_ssh
+    ports:
+      - "2222:22"
+    networks:
+      - soc_net
+    depends_on:
+      splunk:
+        condition: service_healthy
+    restart: on-failure
+
+networks:
+  soc_net:
+    driver: bridge
+
+volumes:
+  ssh_logs:
+  splunk_data:

@@ -1,0 +1,88 @@
+# ══════════════════════════════════════════════════════════════
+#  .gitignore — brute-force-lab
+#  Detección de ataques de fuerza bruta SSH con Splunk
+# ══════════════════════════════════════════════════════════════
+
+# ── Docker ─────────────────────────────────────────────────────
+# Volúmenes generados por docker-compose (pueden pesar GBs)
+splunk_data/
+ssh_logs/
+
+# Cache de builds de Docker
+.docker/
+*.dockerignore
+
+# ── Splunk ──────────────────────────────────────────────────────
+# Datos indexados y configuraciones generadas en runtime
+splunk/var/
+splunk/etc/
+*.spl
+*.tgz
+
+# ── Logs ────────────────────────────────────────────────────────
+# Logs generados durante las pruebas del laboratorio
+*.log
+logs/
+var/log/
+
+# ── Credenciales y variables de entorno ─────────────────────────
+# Si en el futuro se migran las credenciales a .env
+.env
+.env.*
+*.env
+secrets/
+credentials/
+
+# ── Wordlists sensibles ──────────────────────────────────────────
+# Wordlists de terceros o con contenido sensible
+# (mantener solo wordlist.txt básica del lab)
+rockyou.txt
+*.dict
+custom_wordlist.txt
+
+# ── Sistema operativo ────────────────────────────────────────────
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*~
+.fuse_hidden*
+.Trash-*
+
+# ── Editores e IDEs ──────────────────────────────────────────────
+# VSCode
+.vscode/
+*.code-workspace
+
+# JetBrains (PyCharm, IntelliJ, etc.)
+.idea/
+*.iml
+
+# Vim
+*.swp
+*.swo
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+
+# ── Archivos temporales ──────────────────────────────────────────
+*.tmp
+*.temp
+*.bak
+*.backup
+*.orig
+tmp/
+temp/
+
+# ── Notas personales ─────────────────────────────────────────────
+# Archivos de notas que no forman parte del proyecto
+notas.txt
+notas.md
+TODO.txt
+personal/
